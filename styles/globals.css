@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+  }
+
+  @font-face {
+    font-family: 'Lato';
+    src: url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+  }
+}
+
+:root {
+  --bg-stone-50: #fafaf9;
+  --text-stone-900: #1c1917;
+  --rose-900: #881337;
+  --amber-600: #d97706;
+}

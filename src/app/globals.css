@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf9f6;
+  --color-charcoal: #2a2926;
+  --color-gold-matte: #b08d57;
+}
+
+/* Variables de color */
+:root {
+  --color-bg: var(--color-ivory);
+  --color-text: var(--color-charcoal);
+  --color-accent-1: var(--color-gold-matte);
+  --color-accent-2: #c7a16c;
+}
+
+/* Fuentes */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap");
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif;
+}
+
+.font-sans {
+  font-family: "Lato", sans-serif;
+}
+
+/* Efecto de suavizado de scroll */
+body {
+  @apply scroll-smooth;
+}
+
+/* Colores personalizados */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-serif;
+}
+
+p,
+span,
+div {
+  @apply font-sans;
+}
+
+.accent-1 {
+  color: var(--color-accent-1);
+}
+
+.accent-2 {
+  color: var(--color-accent-2);
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(28, 25, 23, 0.6);
+  pointer-events: none;
+  z-index: 9999;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+  mix-blend-mode: multiply;
+}
+
+.custom-cursor.cursor-active {
+  transform: scale(1.6);
+  background-color: rgba(176, 141, 87, 0.2);
+  border-color: rgba(176, 141, 87, 0.8);
+}
+
+.mask-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("https://source.unsplash.com/1600x900/?texture,linen");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  mask-image: radial-gradient(
+    circle 180px at var(--mask-x, -200px) var(--mask-y, -200px),
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle 180px at var(--mask-x, -200px) var(--mask-y, -200px),
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.mask-cursor-layer {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .mask-cursor-layer {
+    display: block;
+  }
+}
+
+@media (hover: none) {
+  .custom-cursor {
+    display: none;
+  }
+}
